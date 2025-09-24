@@ -1,0 +1,28 @@
+{% extends 'training/base.html' %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Training Dashboard</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Modules</h3>
+            <p class="stat-number">{{ total_modules }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Assignments</h3>
+            <p class="stat-number">{{ total_progress }}</p>
+        </div>
+    </div>
+
+    {% if user.employee.role in 'admin,hr' %}
+    <div class="quick-actions">
+        <h3>Quick Actions</h3>
+        <div class="action-buttons">
+            <a href="{% url 'create_module' %}" class="btn btn-primary">Create Module</a>
+            <a href="{% url 'assign_training' %}" class="btn btn-secondary">Assign Training</a>
+            <a href="{% url 'training_progress' %}" class="btn btn-info">View Progress</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
